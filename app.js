@@ -293,11 +293,15 @@
     if (!encoder) {
       throw new Error("Questo browser non supporta la codifica necessaria per creare i link personali.");
     }
-    return bytesToBase64Url(encoder.encode(JSON.stringify({
+    const revealPayload = {
       donor: payload.donor,
       recipient: payload.recipient,
       drawId: payload.drawId
-    })));
+    };
+    if (Array.isArray(payload.participants)) {
+      revealPayload.participants = payload.participants.slice();
+    }
+    return bytesToBase64Url(encoder.encode(JSON.stringify(revealPayload)));
   }
 
   function decodeReveal(encoded) {
@@ -313,13 +317,26 @@
       }
       const payload = JSON.parse(decoder.decode(bytes));
       const keys = payload && typeof payload === "object" ? Object.keys(payload).sort().join(",") : "";
-      if (keys !== "donor,drawId,recipient" ||
+      const hasParticipants = payload && Object.prototype.hasOwnProperty.call(payload, "participants");
+      if ((keys !== "donor,drawId,recipient" && keys !== "donor,drawId,participants,recipient") ||
         typeof payload.donor !== "string" || !payload.donor.trim() ||
         typeof payload.recipient !== "string" || !payload.recipient.trim() ||
         typeof payload.drawId !== "string" || !/^[a-f0-9]{32}$/.test(payload.drawId)) {
         throw new Error("Formato non valido.");
       }
-      return { donor: payload.donor, recipient: payload.recipient, drawId: payload.drawId };
+      const reveal = { donor: payload.donor, recipient: payload.recipient, drawId: payload.drawId };
+      if (hasParticipants) {
+        const rosterErrors = getStructureErrors({ participants: payload.participants, exclusions: [] });
+        const rosterKeys = Array.isArray(payload.participants) ?
+          payload.participants.map(normalizeName) : [];
+        if (payload.participants.length < 3 || rosterErrors.length > 0 ||
+          !rosterKeys.includes(normalizeName(payload.donor)) ||
+          !rosterKeys.includes(normalizeName(payload.recipient))) {
+          throw new Error("Elenco dei partecipanti non valido.");
+        }
+        reveal.participants = payload.participants.slice();
+      }
+      return reveal;
     } catch (error) {
       throw new Error("Il link personale non è valido o è stato danneggiato.");
     }
@@ -567,7 +584,8 @@
           const shareUrl = createShareUrl({
             donor: donor,
             recipient: recipient,
-            drawId: currentDrawId
+            drawId: currentDrawId,
+            participants: config.participants
           }, window.location.href);
           if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
             throw new Error("Gli appunti non sono disponibili: copia manualmente l'indirizzo del link.");
@@ -596,6 +614,19 @@
       const reveal = decodeReveal(encoded);
       document.getElementById("reveal-message").textContent =
         reveal.donor + ", il tuo Secret Santa è " + reveal.recipient + ".";
+      document.getElementById("reveal-description").textContent =
+        "Il tuo compito è preparare un regalo per " + reveal.recipient +
+        ". Una persona del gruppo ha pescato il tuo nome e si occuperà di un regalo per te.";
+      if (Array.isArray(reveal.participants)) {
+        const roster = document.getElementById("participant-roster");
+        roster.replaceChildren();
+        reveal.participants.forEach(function (name) {
+          const item = document.createElement("li");
+          item.textContent = name;
+          roster.append(item);
+        });
+        document.getElementById("roster-section").hidden = false;
+      }
     } catch (error) {
       document.getElementById("reveal-heading").textContent = "Link non valido";
       document.getElementById("reveal-message").textContent = error.message;

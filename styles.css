@@ -61,6 +61,13 @@ summary:focus-visible {
   text-align: center;
 }
 
+.hero-art {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto 15px;
+}
+
 .hero h1,
 .reveal-card h1 {
   margin: 4px 0 10px;
@@ -412,6 +419,13 @@ input::placeholder {
   font-size: clamp(2.15rem, 8vw, 3.1rem);
 }
 
+.reveal-art {
+  display: block;
+  width: min(100%, 230px);
+  height: auto;
+  margin: 0 auto 13px;
+}
+
 .reveal-message {
   margin: 16px 0 0;
   color: #45554c;
@@ -419,6 +433,50 @@ input::placeholder {
   font-size: clamp(1.15rem, 4.5vw, 1.55rem);
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+
+.reveal-description {
+  max-width: 390px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.roster-section {
+  max-width: 390px;
+  margin: 25px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.roster-heading {
+  margin: 0 0 12px;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.roster-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roster-list li {
+  padding: 6px 10px;
+  border: 1px solid #e8ebe4;
+  border-radius: 999px;
+  background: #f7f8f3;
+  color: #45554c;
+  font-size: 0.82rem;
 }
 
 .sr-only {

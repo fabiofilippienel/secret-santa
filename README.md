@@ -6,11 +6,11 @@ Piccola applicazione statica per organizzare un Secret Santa, senza account, ser
 
 Apri `index.html` in un browser moderno. L'esempio iniziale contiene Fabio, Lucia, Fabrizio, Margherita e Silvia; Fabio e Lucia, così come Fabrizio e Margherita, sono coppie incompatibili. Puoi aggiungere, modificare o rimuovere partecipanti (da 3 a 50 per un sorteggio) e gestire le coppie incompatibili. I nomi duplicati non sono ammessi, anche se cambiano maiuscole o spazi ai bordi.
 
-Premi **Genera nuovo sorteggio**. Per ogni persona, copia il link personale e invialo solo a lei. Quel link mostra soltanto il suo abbinamento e continua a funzionare anche dopo un nuovo sorteggio, il ripristino dell'esempio o l'apertura su un altro dispositivo. **Verifica abbinamenti** mostra invece l'intero sorteggio su questa pagina: tienila privata. Il sorteggio non viene salvato nel browser.
+Premi **Genera nuovo sorteggio**. Per ogni persona, copia il link personale e invialo solo a lei. La pagina spiega a chi fare il regalo e mostra il gruppo; non rivela gli abbinamenti degli altri. I link continuano a funzionare anche dopo un nuovo sorteggio, il ripristino dell'esempio o l'apertura su un altro dispositivo. **Verifica abbinamenti** mostra invece l'intero sorteggio su questa pagina: tienila privata. Il sorteggio non viene salvato nel browser.
 
 La configurazione di partecipanti e coppie viene salvata in `localStorage` sul browser corrente; non è sincronizzata tra dispositivi. **Ripristina esempio** riporta i dati iniziali senza invalidare i link già condivisi.
 
-I link codificano il nome del donatore, il destinatario e un identificativo casuale dell'estrazione. La codifica serve a trasportare i dati, non è cifratura: chiunque abbia un link può leggerne il contenuto. Non inserire dati personali superflui e fai attenzione a dove condividi i link.
+I nuovi link codificano il nome del donatore, il destinatario, l'elenco dei partecipanti e un identificativo casuale dell'estrazione. I link creati con la versione precedente, che non contengono l'elenco, continuano a funzionare. La codifica serve a trasportare i dati, non è cifratura: chiunque abbia un link può leggere il suo abbinamento e i nomi del gruppo. Non inserire dati personali superflui e fai attenzione a dove condividi i link.
 
 ## Test
 

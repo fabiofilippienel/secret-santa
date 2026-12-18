@@ -12,6 +12,7 @@
   <body>
     <main id="admin-view" class="page-shell">
       <header class="hero">
+        <img class="hero-art" src="christmas-home.svg" alt="" width="360" height="180">
         <p class="eyebrow">Una sorpresa alla volta</p>
         <h1>Secret Santa</h1>
         <p class="hero-copy">Organizza gli abbinamenti e condividi con ciascuno solo il suo.</p>
@@ -84,15 +85,21 @@
 
       <footer class="page-footer">
         <button id="reset-button" class="text-button" type="button">Ripristina esempio</button>
-        <p>La configurazione resta salvata solo in questo browser. I link personali contengono i dati del singolo abbinamento: condividili solo con la persona giusta.</p>
+        <p>La configurazione resta salvata solo in questo browser. Ogni link personale contiene un abbinamento e l'elenco dei partecipanti: condividilo solo con la persona giusta.</p>
       </footer>
     </main>
 
     <main id="reveal-view" class="reveal-shell" hidden>
       <section class="reveal-card" aria-live="polite">
+        <img class="reveal-art" src="christmas-reveal.svg" alt="" width="280" height="180">
         <p class="eyebrow">Una sorpresa ti aspetta</p>
         <h1 id="reveal-heading">Il tuo Secret Santa</h1>
         <p id="reveal-message" class="reveal-message"></p>
+        <p id="reveal-description" class="reveal-description"></p>
+        <section id="roster-section" class="roster-section" aria-label="Partecipanti del gruppo" hidden>
+          <h2 class="roster-heading">Il tuo gruppo</h2>
+          <ul id="participant-roster" class="roster-list"></ul>
+        </section>
       </section>
     </main>
   </body>

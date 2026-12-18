@@ -120,14 +120,38 @@ function runDeterministicTests() {
   const secondId = Santa.createDrawId(idSource);
   assert.match(firstId, /^[a-f0-9]{32}$/);
   assert.notEqual(firstId, secondId, "ogni nuova estrazione usa un nuovo identificativo");
-  const reveal = { donor: "Giorgia Rossi", recipient: "José", drawId: firstId };
+  const reveal = {
+    donor: "Giorgia Rossi",
+    recipient: "José",
+    drawId: firstId,
+    participants: ["Giorgia Rossi", "José", "Marta"]
+  };
   const url = Santa.createShareUrl(reveal, "https://example.test/secret-santa/index.html?old=1#section");
   const parsedUrl = new URL(url);
   assert.equal(parsedUrl.searchParams.has("old"), false);
   assert.equal(parsedUrl.hash, "");
   const decoded = Santa.decodeReveal(parsedUrl.searchParams.get("reveal"));
   assert.deepEqual(decoded, reveal, "il link conserva nomi Unicode e i soli dati personali necessari");
-  assert.deepEqual(Object.keys(decoded).sort(), ["donor", "drawId", "recipient"]);
+  assert.deepEqual(Object.keys(decoded).sort(), ["donor", "drawId", "participants", "recipient"]);
+  const legacyUrl = Santa.createShareUrl({
+    donor: reveal.donor,
+    recipient: reveal.recipient,
+    drawId: reveal.drawId
+  }, "https://example.test/index.html");
+  const legacyReveal = Santa.decodeReveal(new URL(legacyUrl).searchParams.get("reveal"));
+  assert.deepEqual(legacyReveal, {
+    donor: reveal.donor,
+    recipient: reveal.recipient,
+    drawId: reveal.drawId
+  }, "i link creati prima dell'elenco continuano a funzionare");
+  expectThrow(function () {
+    Santa.decodeReveal(Santa.encodeReveal({
+      donor: "Giorgia Rossi",
+      recipient: "José",
+      drawId: firstId,
+      participants: ["Giorgia Rossi", "Giorgia Rossi", "José"]
+    }));
+  }, /non è valido/);
   expectThrow(function () { Santa.decodeReveal("not-a-link"); }, /non è valido/);
 
   const oldLinkPayload = Santa.decodeReveal(new URL(url).searchParams.get("reveal"));
