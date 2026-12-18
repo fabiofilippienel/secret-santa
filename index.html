@@ -64,6 +64,10 @@
       </section>
 
       <section class="draw-area" aria-label="Estrazione">
+        <div class="test-mode-control">
+          <button id="test-mode-button" class="button button-mode" type="button" aria-pressed="false">Modalità test: disattivata</button>
+          <p>Attivala per mostrare la verifica completa degli abbinamenti.</p>
+        </div>
         <button id="draw-button" class="button button-draw" type="button">Genera nuovo sorteggio</button>
         <p class="draw-hint">Ogni partecipante riceverà un link personale da aprire sul proprio dispositivo.</p>
       </section>
@@ -76,7 +80,7 @@
           </div>
         </div>
         <ul id="draw-results" class="item-list result-list"></ul>
-        <details id="verification" class="verification">
+        <details id="verification" class="verification" hidden>
           <summary>Verifica abbinamenti</summary>
           <p class="section-copy">Questa lista mostra tutti gli abbinamenti ed è visibile solo su questa pagina.</p>
           <ul id="verification-list" class="verification-list"></ul>

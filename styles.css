@@ -298,6 +298,37 @@ input::placeholder {
   text-align: center;
 }
 
+.test-mode-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.test-mode-control p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.button-mode {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-color: #d7dfd8;
+  background: #fff;
+  color: var(--forest);
+  font-size: 0.8rem;
+}
+
+.button-mode[aria-pressed="true"] {
+  border-color: var(--forest);
+  background: #edf2ec;
+}
+
 .button-draw {
   min-height: 52px;
   padding: 12px 24px;
@@ -525,6 +556,16 @@ input::placeholder {
 
   .pair-separator {
     padding-bottom: 12px;
+  }
+
+  .test-mode-control {
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .test-mode-control p {
+    text-align: center;
   }
 
   .exclusion-list,

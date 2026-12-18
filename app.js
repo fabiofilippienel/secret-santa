@@ -400,7 +400,9 @@
   const drawResults = document.getElementById("draw-results");
   const verification = document.getElementById("verification");
   const verificationList = document.getElementById("verification-list");
+  const testModeButton = document.getElementById("test-mode-button");
   let config;
+  let testMode = false;
   let currentAssignments = null;
   let currentDrawId = null;
 
@@ -449,6 +451,13 @@
     drawResults.replaceChildren();
     verificationList.replaceChildren();
     verification.open = false;
+  }
+
+  function updateVerificationVisibility() {
+    verification.hidden = !testMode;
+    verification.open = testMode;
+    testModeButton.setAttribute("aria-pressed", String(testMode));
+    testModeButton.textContent = "Modalità test: " + (testMode ? "attivata" : "disattivata");
   }
 
   function updateConfig(nextConfig, message) {
@@ -604,7 +613,7 @@
       verificationList.append(verificationRow);
     });
     resultsSection.hidden = false;
-    verification.open = false;
+    updateVerificationVisibility();
   }
 
   function showPersonalReveal(encoded) {
@@ -641,6 +650,11 @@
 
   config = loadConfig();
   render();
+
+  testModeButton.addEventListener("click", function () {
+    testMode = !testMode;
+    updateVerificationVisibility();
+  });
 
   document.getElementById("participant-form").addEventListener("submit", function (event) {
     event.preventDefault();
