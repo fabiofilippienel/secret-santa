@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Organizza il tuo Secret Santa e condividi in privato l'abbinamento di ogni partecipante.">
+    <title>Secret Santa</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main id="admin-view" class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Una sorpresa alla volta</p>
+        <h1>Secret Santa</h1>
+        <p class="hero-copy">Organizza gli abbinamenti e condividi con ciascuno solo il suo.</p>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="panel" aria-labelledby="participants-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 · Il gruppo</p>
+            <h2 id="participants-heading">Partecipanti</h2>
+          </div>
+          <span id="participant-count" class="count-pill">0 / 50</span>
+        </div>
+        <form id="participant-form" class="inline-form">
+          <label class="sr-only" for="participant-name">Nome del partecipante</label>
+          <input id="participant-name" name="name" type="text" autocomplete="off" placeholder="Aggiungi un nome" required>
+          <button class="button button-dark" type="submit">Aggiungi</button>
+        </form>
+        <ul id="participants-list" class="item-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="exclusions-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 · Le preferenze</p>
+            <h2 id="exclusions-heading">Coppie incompatibili</h2>
+          </div>
+        </div>
+        <p class="section-copy">Le persone indicate non potranno capitare l'una all'altra.</p>
+        <form id="exclusion-form" class="pair-form">
+          <label>
+            <span class="sr-only">Prima persona</span>
+            <select id="exclusion-person-a" required aria-label="Prima persona">
+              <option value="">Scegli una persona</option>
+            </select>
+          </label>
+          <span class="pair-separator" aria-hidden="true">&amp;</span>
+          <label>
+            <span class="sr-only">Seconda persona</span>
+            <select id="exclusion-person-b" required aria-label="Seconda persona">
+              <option value="">Scegli una persona</option>
+            </select>
+          </label>
+          <button class="button button-light" type="submit">Aggiungi coppia</button>
+        </form>
+        <ul id="exclusions-list" class="item-list exclusion-list"></ul>
+      </section>
+
+      <section class="draw-area" aria-label="Estrazione">
+        <button id="draw-button" class="button button-draw" type="button">Genera nuovo sorteggio</button>
+        <p class="draw-hint">Ogni partecipante riceverà un link personale da aprire sul proprio dispositivo.</p>
+      </section>
+
+      <section id="results-section" class="panel results-panel" aria-labelledby="results-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 · I link personali</p>
+            <h2 id="results-heading">Condividi gli abbinamenti</h2>
+          </div>
+        </div>
+        <ul id="draw-results" class="item-list result-list"></ul>
+        <details id="verification" class="verification">
+          <summary>Verifica abbinamenti</summary>
+          <p class="section-copy">Questa lista mostra tutti gli abbinamenti ed è visibile solo su questa pagina.</p>
+          <ul id="verification-list" class="verification-list"></ul>
+        </details>
+      </section>
+
+      <footer class="page-footer">
+        <button id="reset-button" class="text-button" type="button">Ripristina esempio</button>
+        <p>La configurazione resta salvata solo in questo browser. I link personali contengono i dati del singolo abbinamento: condividili solo con la persona giusta.</p>
+      </footer>
+    </main>
+
+    <main id="reveal-view" class="reveal-shell" hidden>
+      <section class="reveal-card" aria-live="polite">
+        <p class="eyebrow">Una sorpresa ti aspetta</p>
+        <h1 id="reveal-heading">Il tuo Secret Santa</h1>
+        <p id="reveal-message" class="reveal-message"></p>
+      </section>
+    </main>
+  </body>
+</html>
